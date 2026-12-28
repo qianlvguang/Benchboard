@@ -1,0 +1,221 @@
+# Qwen3.8-Flash-Next SFT dual-mode fusion recipe
+# Locks effective supervised token ratio q_on (NO hardcoded sample count ratio).
+version: 1
+stage: sft_fusion
+target_model: Qwen3.8-Flash-Next
+accounting_unit: effective_supervised_tokens
+
+# Sample count ratio is dynamically computed by benchboard/recipes.py:
+# n_off / n_on = ((1 - q_on) / q_on) * (L_on / L_off)
+q_on_target: 0.70
+q_on_range: [0.65, 0.75]
+
+domain_vs_general_ratio:
+  domain_min: 0.65
+  domain_max: 0.75
+  general_min: 0.25
+  general_max: 0.35
+
+pillar_weights:
+  stem_reasoning: 0.35
+  multimodal_vision: 0.20
+  world_knowledge: 0.15
+  multilingual: 0.15
+  instruction_following: 0.15
+
+distill_tier_caps:
+  tier3_max_share: 0.30
+  tier3_recommended_range: [0.25, 0.30]
+
+template_guardrails:
+  forbid_regex_strip_think_for_off: true
+  think_off_empty_tag: "<think>\n\n</think>\n"
+
+decontam_targets:
+  - gpqa_diamond
+  - aime25
+  - aime26
+  - super_gpqa
+  - hle
+  - mmmu_pro
+  - math_vision
+  - visulogic
+  - charxiv_rq
+  - mmstar
+  - hallusion_bench
+  - zero_bench
+  - hrbench
+  - blink
+  - muir_bench
+  - ocrbench_v2
+  - chinese_simpleqa
+  - simple_qa
+  - chinese_simple_vqa
+  - simple_vqa
+  - cmmlu
+  - ceval
+  - ccbench
+  - mmlu_pro
+  - polymath
+  - global_mmlu
+  - mmlu_prox
+  - include_44
+  - kaleidoscope
+  - mtvqa
+  - ifbench
+  - ifeval
+  - multi_if
+  - mm_ifeval
+  - json_schema_bench
+
+sources:
+  # --- Think On: Tier 2 (Qwen lineage) ---
+  - id: openthoughts3_qwq
+    hf_repo: open-thoughts/OpenThoughts3-1.2M
+    mode: think_on
+    pillar: stem_reasoning
+    generator_family: qwen
+    tier: 2
+    license_status: cleared
+    notes: "QwQ Math+Science subset, strip Code"
+
+  - id: nemotron_v2_qwen
+    hf_repo: nvidia/Nemotron-Post-Training-Dataset-v2
+    subset: qwen_generated_non_code
+    mode: think_on
+    pillar: stem_reasoning
+    generator_family: qwen
+    tier: 2
+    license_status: cleared
+    notes: "Split from Nemotron-v2 by generator metadata (Qwen subset -> Tier 2)"
+
+  # --- Think On: Tier 3 (heterogeneous DeepSeek-R1 / GPT-4V) ---
+  - id: nemotron_v2_deepseek_r1
+    hf_repo: nvidia/Nemotron-Post-Training-Dataset-v2
+    subset: deepseek_r1_generated_non_code
+    mode: think_on
+    pillar: stem_reasoning
+    generator_family: deepseek_r1
+    tier: 3
+    license_status: cleared
+    notes: "Split from Nemotron-v2 by generator metadata (DeepSeek-R1 subset -> Tier 3, capped)"
+
+  - id: openr1_math_220k
+    hf_repo: open-r1/OpenR1-Math-220k
+    mode: think_on
+    pillar: stem_reasoning
+    generator_family: deepseek_r1
+    tier: 3
+    license_status: cleared
+
+  - id: am_r1_distilled_1_4m
+    hf_repo: a-m-team/AM-DeepSeek-R1-Distilled-1.4M
+    mode: think_on
+    pillar: stem_reasoning
+    generator_family: deepseek_r1
+    tier: 3
+    license_status: cleared
+
+  - id: chinese_r1_distill_110k
+    hf_repo: Congliu/Chinese-DeepSeek-R1-Distill-data-110k
+    mode: think_on
+    pillar: stem_reasoning
+    generator_family: deepseek_r1
+    tier: 3
+    license_status: cleared
+
+  - id: vision_r1_cold
+    hf_repo: Osilly/Vision-R1-cold
+    mode: think_on
+    pillar: multimodal_vision
+    generator_family: deepseek_r1
+    tier: 3
+    license_status: cleared
+
+  - id: r1_onevision
+    hf_repo: Fancy-MLLM/R1-Onevision
+    mode: think_on
+    pillar: multimodal_vision
+    generator_family: deepseek_r1
+    tier: 3
+    license_status: cleared
+
+  # --- Think On: Non-distilled / Teacher-generation required ---
+  - id: megascience
+    hf_repo: MegaScience/MegaScience
+    mode: think_on
+    pillar: stem_reasoning
+    generator_family: non_distilled_stem
+    tier: 1
+    license_status: cleared
+
+  - id: scp_116k
+    hf_repo: EricLu/SCP-116K
+    mode: think_on
+    pillar: stem_reasoning
+    generator_family: non_distilled_stem
+    tier: 1
+    license_status: cleared
+
+  - id: deepmath_103k
+    hf_repo: zwhe99/DeepMath-103K
+    mode: think_on
+    pillar: stem_reasoning
+    generator_family: non_distilled_stem
+    tier: 1
+    license_status: cleared
+
+  - id: instruction_hierarchy_v1
+    hf_repo: nvidia/Nemotron-System-User-Instruction-Hierarchy-v1
+    mode: think_on
+    pillar: instruction_following
+    generator_family: qwen
+    tier: 1
+    license_status: cleared
+    needs_teacher_generation: true
+    notes: "Prompts and verification specs only; generate target responses with Qwen teacher and verify"
+
+  # --- Think Off: Native direct-answer sources ---
+  - id: smoltalk2_no_think
+    hf_repo: HuggingFaceTB/smoltalk2
+    subset: no_think
+    mode: think_off
+    pillar: world_knowledge
+    generator_family: native_direct
+    tier: 1
+    license_status: cleared
+
+  - id: coig_cqia
+    hf_repo: m-a-p/COIG-CQIA
+    subset: wiki_zhihu_exam
+    mode: think_off
+    pillar: world_knowledge
+    generator_family: native_direct
+    tier: 1
+    license_status: cleared
+
+  - id: aya_dataset
+    hf_repo: CohereForAI/aya_dataset
+    mode: think_off
+    pillar: multilingual
+    generator_family: native_direct
+    tier: 1
+    license_status: cleared
+
+  - id: tulu3_if_personas
+    hf_repo: allenai/tulu-3-sft-personas-instruction-following
+    mode: think_off
+    pillar: instruction_following
+    generator_family: native_direct
+    tier: 1
+    license_status: cleared
+
+  - id: mmif_23k_v1_sft
+    hf_repo: ChrisDing1105/MMIF-23k
+    subset: v1/sft
+    mode: think_off
+    pillar: instruction_following
+    generator_family: native_direct
+    tier: 1
+    license_status: cleared
+    notes: "Use v1/sft split only"

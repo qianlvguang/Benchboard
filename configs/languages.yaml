@@ -1,0 +1,17 @@
+# Benchboard language packs (EU 15 + Americas + cross-script anchors)
+version: 1
+
+fast_8_pack:
+  description: "Fast gate representative 8-language pack (non-Latin control: ar, optional alt: ja)"
+  languages: [es, pt, fr, de, pl, hu, el, ar]
+  non_latin_alt: ja
+
+full_pack:
+  eu_west_south: [fr, de, es, it, pt, nl]
+  eu_central_east_north: [pl, cs, sv, da, fi, hu, el, ro, bg]
+  eu_15: [fr, de, es, it, pt, nl, pl, cs, sv, da, fi, hu, el, ro, bg]
+  americas: [en, es, pt, fr]
+  anchors: [zh, ja, ko, ar]
+  all_languages: [fr, de, es, it, pt, nl, pl, cs, sv, da, fi, hu, el, ro, bg, en, zh, ja, ko, ar]
+
+missing_language_policy: "intersect_with_native_support_report_missing_never_mt_translate"

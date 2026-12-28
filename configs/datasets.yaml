@@ -1,0 +1,431 @@
+# Benchboard dataset registry — 5 general-capability pillars
+# Zero Agent, zero RAG, zero Tool/Function Calling/MCP, zero Coding/SQL.
+# Custom adapters ONLY for: mmlu_prox, include_44, kaleidoscope, json_schema_bench.
+# MM-IFEval uses native VLMEvalKit backend (no custom adapter).
+version: 1
+
+datasets:
+  # --- Pillar 1: STEM Reasoning (35%) ---
+  gpqa_diamond:
+    backend: evalscope
+    backend_dataset_id: gpqa_diamond
+    hf_repo: Idavidrein/gpqa
+    revision: main
+    split: train
+    gated: true
+    pillar: stem_reasoning
+    vision_tier: none
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  aime25:
+    backend: evalscope
+    backend_dataset_id: aime25
+    hf_repo: math-ai/aime25
+    revision: main
+    split: test
+    gated: false
+    pillar: stem_reasoning
+    vision_tier: none
+    judge_protocol: symbolic_exact
+    local_path_override: null
+
+  aime26:
+    backend: evalscope
+    backend_dataset_id: aime26
+    hf_repo: math-ai/aime26
+    revision: main
+    split: test
+    gated: false
+    pillar: stem_reasoning
+    vision_tier: none
+    judge_protocol: symbolic_exact
+    local_path_override: null
+
+  super_gpqa:
+    backend: evalscope
+    backend_dataset_id: super_gpqa
+    hf_repo: m-a-p/SuperGPQA
+    revision: main
+    split: train
+    gated: false
+    pillar: stem_reasoning
+    vision_tier: none
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  hle:
+    backend: evalscope
+    backend_dataset_id: hle
+    hf_repo: cais/hle
+    revision: main
+    split: test
+    gated: true
+    pillar: stem_reasoning
+    vision_tier: standard
+    judge_protocol: open_scientific_equivalence
+    local_path_override: null
+
+  mmmu_pro:
+    backend: evalscope
+    backend_dataset_id: mmmu_pro
+    hf_repo: MMMU/MMMU_Pro
+    revision: main
+    split: test
+    gated: false
+    pillar: stem_reasoning
+    vision_tier: standard
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  math_vision:
+    backend: vlmevalkit
+    backend_dataset_id: MathVision
+    hf_repo: MathLLMs/MathVision
+    revision: main
+    split: test
+    gated: false
+    pillar: stem_reasoning
+    vision_tier: standard
+    judge_protocol: symbolic_exact
+    local_path_override: null
+
+  visulogic:
+    backend: vlmevalkit
+    backend_dataset_id: VisuLogic
+    hf_repo: VisuLogic/VisuLogic
+    revision: main
+    split: test
+    gated: false
+    pillar: stem_reasoning
+    vision_tier: standard
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  charxiv_rq:
+    backend: vlmevalkit
+    backend_dataset_id: CharXiv
+    hf_repo: princeton-nlp/CharXiv
+    revision: main
+    split: validation
+    gated: false
+    pillar: stem_reasoning
+    vision_tier: high_res
+    judge_protocol: open_scientific_equivalence
+    local_path_override: null
+
+  # --- Pillar 2: Multimodal Vision (20%) ---
+  mmstar:
+    backend: vlmevalkit
+    backend_dataset_id: MMStar
+    hf_repo: Lin-Chen/MMStar
+    revision: main
+    split: val
+    gated: false
+    pillar: multimodal_vision
+    vision_tier: standard
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  hallusion_bench:
+    backend: vlmevalkit
+    backend_dataset_id: HallusionBench
+    hf_repo: rayguan/HallusionBench
+    revision: main
+    split: image
+    gated: false
+    pillar: multimodal_vision
+    vision_tier: standard
+    judge_protocol: ocr_vqa_rule_fallback_judge
+    local_path_override: null
+
+  zero_bench:
+    backend: vlmevalkit
+    backend_dataset_id: ZeroBench
+    hf_repo: jonathan-roberts1/zerobench
+    revision: main
+    split: zerobench
+    gated: false
+    pillar: multimodal_vision
+    vision_tier: high_res
+    judge_protocol: open_scientific_equivalence
+    local_path_override: null
+
+  hrbench:
+    backend: vlmevalkit
+    backend_dataset_id: HRBench
+    hf_repo: DreamMr/HR-Bench
+    revision: main
+    split: test
+    gated: false
+    pillar: multimodal_vision
+    vision_tier: high_res
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  blink:
+    backend: vlmevalkit
+    backend_dataset_id: BLINK
+    hf_repo: BLINK-Benchmark/BLINK
+    revision: main
+    split: val
+    gated: false
+    pillar: multimodal_vision
+    vision_tier: standard
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  muir_bench:
+    backend: vlmevalkit
+    backend_dataset_id: MuirBench
+    hf_repo: MUIRBENCH/MUIRBENCH
+    revision: main
+    split: test
+    gated: false
+    pillar: multimodal_vision
+    vision_tier: standard
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  ocrbench_v2:
+    backend: vlmevalkit
+    backend_dataset_id: OCRBench_v2
+    hf_repo: ling99/OCRBench_v2
+    revision: main
+    split: test
+    gated: false
+    pillar: multimodal_vision
+    vision_tier: high_res
+    judge_protocol: ocr_vqa_rule_fallback_judge
+    local_path_override: null
+
+  # --- Pillar 3: World Knowledge & Objective Humanities (15%) ---
+  chinese_simpleqa:
+    backend: evalscope
+    backend_dataset_id: chinese_simpleqa
+    hf_repo: OpenStellarTeam/Chinese-SimpleQA
+    revision: main
+    split: train
+    gated: false
+    pillar: world_knowledge
+    vision_tier: none
+    judge_protocol: short_fact_ternary
+    local_path_override: null
+
+  simple_qa:
+    backend: evalscope
+    backend_dataset_id: simple_qa
+    hf_repo: basicv8vc/SimpleQA
+    revision: main
+    split: test
+    gated: false
+    pillar: world_knowledge
+    vision_tier: none
+    judge_protocol: short_fact_ternary
+    local_path_override: null
+
+  chinese_simple_vqa:
+    backend: vlmevalkit
+    backend_dataset_id: ChineseSimpleVQA
+    hf_repo: OpenStellarTeam/ChineseSimpleVQA
+    revision: main
+    split: test
+    gated: false
+    pillar: world_knowledge
+    vision_tier: standard
+    judge_protocol: short_fact_ternary
+    local_path_override: null
+
+  simple_vqa:
+    backend: vlmevalkit
+    backend_dataset_id: SimpleVQA
+    hf_repo: mm-vl/SimpleVQA
+    revision: main
+    split: test
+    gated: false
+    pillar: world_knowledge
+    vision_tier: standard
+    judge_protocol: short_fact_ternary
+    local_path_override: null
+
+  cmmlu:
+    backend: evalscope
+    backend_dataset_id: cmmlu
+    hf_repo: haonan-li/cmmlu
+    revision: main
+    split: test
+    gated: false
+    pillar: world_knowledge
+    vision_tier: none
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  ceval:
+    backend: evalscope
+    backend_dataset_id: ceval
+    hf_repo: ceval/ceval-exam
+    revision: main
+    split: val
+    gated: false
+    pillar: world_knowledge
+    vision_tier: none
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  ccbench:
+    backend: vlmevalkit
+    backend_dataset_id: CCBench
+    hf_repo: opencompass/CCBench
+    revision: main
+    split: dev
+    gated: false
+    pillar: world_knowledge
+    vision_tier: standard
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  mmlu_pro:
+    backend: evalscope
+    backend_dataset_id: mmlu_pro
+    hf_repo: TIGER-Lab/MMLU-Pro
+    revision: main
+    split: test
+    gated: false
+    pillar: world_knowledge
+    vision_tier: none
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  # --- Pillar 4: Multilingual (EU 15 + Americas, 15%) ---
+  polymath:
+    backend: evalscope
+    backend_dataset_id: evalscope/PolyMath
+    hf_repo: Qwen/PolyMath
+    revision: main
+    split: test
+    gated: false
+    pillar: multilingual
+    vision_tier: none
+    judge_protocol: symbolic_exact
+    local_path_override: null
+
+  global_mmlu:
+    backend: evalscope
+    backend_dataset_id: CohereLabs/Global-MMLU
+    hf_repo: CohereLabs/Global-MMLU
+    revision: main
+    split: test
+    gated: false
+    pillar: multilingual
+    vision_tier: none
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  mmlu_prox:
+    backend: adapter
+    backend_dataset_id: mmlu_prox
+    hf_repo: li-lab/MMLU-ProX
+    revision: main
+    split: test
+    gated: false
+    pillar: multilingual
+    vision_tier: none
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  include_44:
+    backend: adapter
+    backend_dataset_id: include_44
+    hf_repo: CohereLabs/include-base-44
+    revision: main
+    split: test
+    gated: false
+    pillar: multilingual
+    vision_tier: none
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  kaleidoscope:
+    backend: adapter
+    backend_dataset_id: kaleidoscope
+    hf_repo: CohereLabs/kaleidoscope
+    revision: main
+    split: test
+    gated: false
+    pillar: multilingual
+    vision_tier: standard
+    judge_protocol: deterministic_mcq
+    local_path_override: null
+
+  mtvqa:
+    backend: vlmevalkit
+    backend_dataset_id: MTVQA
+    hf_repo: ByteDance/MTVQA
+    revision: main
+    split: test
+    gated: false
+    pillar: multilingual
+    vision_tier: high_res
+    judge_protocol: ocr_vqa_rule_fallback_judge
+    local_path_override: null
+
+  # --- Pillar 5: Instruction Following (15%) ---
+  ifbench:
+    backend: evalscope
+    backend_dataset_id: ifbench
+    hf_repo: allenai/IFBench_test
+    revision: main
+    split: train
+    gated: false
+    pillar: instruction_following
+    vision_tier: none
+    judge_protocol: deterministic_if
+    local_path_override: null
+
+  ifeval:
+    backend: evalscope
+    backend_dataset_id: ifeval
+    hf_repo: opencompass/ifeval
+    revision: main
+    split: train
+    gated: false
+    pillar: instruction_following
+    vision_tier: none
+    judge_protocol: deterministic_if
+    local_path_override: null
+
+  multi_if:
+    backend: evalscope
+    backend_dataset_id: multi_if
+    hf_repo: facebook/Multi-IF
+    revision: main
+    split: train
+    gated: false
+    pillar: instruction_following
+    vision_tier: none
+    judge_protocol: deterministic_if_multiturn
+    local_path_override: null
+
+  mm_ifeval:
+    backend: vlmevalkit
+    backend_dataset_id: MMIFEval
+    hf_repo: lscpku/MMIFEval
+    revision: main
+    split: test
+    gated: false
+    pillar: instruction_following
+    vision_tier: standard
+    judge_protocol: deterministic_mm_if
+    local_path_override: null
+
+  json_schema_bench:
+    backend: adapter
+    backend_dataset_id: json_schema_bench
+    hf_repo: guidance-ai/jsonschemabench
+    revision: main
+    split: test
+    gated: false
+    pillar: instruction_following
+    vision_tier: none
+    judge_protocol: json_schema_strict
+    local_path_override: null

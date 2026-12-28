@@ -1,0 +1,117 @@
+# Qwen3.8-Flash-Next RL / OPD post-training recipe
+version: 1
+stage: rl_opd
+target_model: Qwen3.8-Flash-Next
+accounting_unit: prompts
+
+thinking_to_non_thinking_ratio: "4:1"
+kl_beta: 0.02
+chord_sft_floor: true
+
+reward_families:
+  - verifiable_stem
+  - multimodal_stem
+  - anti_hallucination
+  - verifiable_if
+
+decontam_targets:
+  - gpqa_diamond
+  - aime25
+  - aime26
+  - super_gpqa
+  - hle
+  - mmmu_pro
+  - math_vision
+  - visulogic
+  - charxiv_rq
+  - mmstar
+  - hallusion_bench
+  - zero_bench
+  - hrbench
+  - blink
+  - muir_bench
+  - ocrbench_v2
+  - chinese_simpleqa
+  - simple_qa
+  - chinese_simple_vqa
+  - simple_vqa
+  - cmmlu
+  - ceval
+  - ccbench
+  - mmlu_pro
+  - polymath
+  - global_mmlu
+  - mmlu_prox
+  - include_44
+  - kaleidoscope
+  - mtvqa
+  - ifbench
+  - ifeval
+  - multi_if
+  - mm_ifeval
+  - json_schema_bench
+
+sources:
+  - id: big_math_rl_verified
+    hf_repo: SynthLabsAI/Big-Math-RL-Verified
+    reward_family: verifiable_stem
+    generator_family: verifiable_prompt
+    tier: 1
+    license_status: cleared
+
+  - id: deepmath_103k_rl
+    hf_repo: zwhe99/DeepMath-103K
+    reward_family: verifiable_stem
+    generator_family: verifiable_prompt
+    tier: 1
+    license_status: cleared
+
+  - id: dapo_math_17k
+    hf_repo: BytedTsinghua-SIA/DAPO-Math-17k
+    reward_family: verifiable_stem
+    generator_family: verifiable_prompt
+    tier: 1
+    license_status: cleared
+
+  - id: scp_116k_rl
+    hf_repo: EricLu/SCP-116K
+    reward_family: verifiable_stem
+    generator_family: verifiable_prompt
+    tier: 1
+    license_status: cleared
+
+  - id: virl39k
+    hf_repo: TIGER-Lab/ViRL39K
+    reward_family: multimodal_stem
+    generator_family: verifiable_prompt
+    tier: 1
+    license_status: cleared
+
+  - id: mm_eureka
+    hf_repo: FanqingM/MM-Eureka-Dataset
+    reward_family: multimodal_stem
+    generator_family: verifiable_prompt
+    tier: 1
+    license_status: cleared
+
+  - id: rlaif_v
+    hf_repo: openbmb/RLAIF-V-Dataset
+    reward_family: anti_hallucination
+    generator_family: preference_pair
+    tier: 1
+    license_status: cleared
+
+  - id: mm_rlhf
+    hf_repo: yifanzhang114/MM-RLHF
+    reward_family: anti_hallucination
+    generator_family: preference_pair
+    tier: 1
+    license_status: cleared
+
+  - id: programmatic_if_rl
+    hf_repo: internal/programmatic_if_json_schema_rl
+    reward_family: verifiable_if
+    generator_family: deterministic_verifier
+    tier: 1
+    license_status: cleared
+    notes: "100% deterministic verifier reward, disjoint from IFEval/IFBench/MM-IFEval"

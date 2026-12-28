@@ -1,0 +1,124 @@
+# Qwen3.8-Flash-Next CPT (PT-style) general-capability recipe
+version: 1
+stage: cpt_pt
+target_model: Qwen3.8-Flash-Next
+accounting_unit: tokens
+format_guardrails:
+  pt_style_only: true
+  allow_think_tags: false
+  allow_if_chat: false
+  allow_chat_wrapper: false
+
+domain_vs_general_ratio:
+  domain_min: 0.45
+  domain_max: 0.55
+  general_min: 0.45
+  general_max: 0.55
+
+general_guard_weights:
+  vision_pt: 0.35
+  world_knowledge_multilingual_pt: 0.35
+  stem_latex_pt: 0.30
+
+decontam_targets:
+  - gpqa_diamond
+  - aime25
+  - aime26
+  - super_gpqa
+  - hle
+  - mmmu_pro
+  - math_vision
+  - visulogic
+  - charxiv_rq
+  - mmstar
+  - hallusion_bench
+  - zero_bench
+  - hrbench
+  - blink
+  - muir_bench
+  - ocrbench_v2
+  - chinese_simpleqa
+  - simple_qa
+  - chinese_simple_vqa
+  - simple_vqa
+  - cmmlu
+  - ceval
+  - ccbench
+  - mmlu_pro
+  - polymath
+  - global_mmlu
+  - mmlu_prox
+  - include_44
+  - kaleidoscope
+  - mtvqa
+  - ifbench
+  - ifeval
+  - multi_if
+  - mm_ifeval
+  - json_schema_bench
+
+sources:
+  - id: finemath_4plus
+    hf_repo: HuggingFaceTB/finemath
+    subset: 4plus
+    group: stem_latex_pt
+    generator_family: web_pt
+    tier: 0
+    license_status: cleared
+    notes: "No chat wrapper, no <think>, strip code blocks"
+  - id: nemotron_cc_v2
+    hf_repo: nvidia/Nemotron-CC-v2
+    group: stem_latex_pt
+    generator_family: web_pt
+    tier: 0
+    license_status: cleared
+    notes: "Math/science PT subset, strip code"
+  - id: cci4_m2_base_stem
+    hf_repo: BAAI/CCI4.0-M2-Base
+    subset: arxiv_stem
+    group: stem_latex_pt
+    generator_family: web_pt
+    tier: 0
+    license_status: cleared
+  - id: pixmo_cap
+    hf_repo: allenai/pixmo-cap
+    group: vision_pt
+    generator_family: caption_pt
+    tier: 0
+    license_status: cleared
+    notes: "Objective visual captions only"
+  - id: finevision_pt
+    hf_repo: HuggingFaceM4/FineVision
+    group: vision_pt
+    generator_family: caption_pt
+    tier: 0
+    license_status: review_per_subset
+    notes: "Convert to objective captions; verify sub-dataset licenses"
+  - id: infinity_mm_s12
+    hf_repo: BAAI/Infinity-MM
+    subset: stage1_2
+    group: vision_pt
+    generator_family: caption_pt
+    tier: 0
+    license_status: cleared
+  - id: cci4_m2_base_wiki
+    hf_repo: BAAI/CCI4.0-M2-Base
+    subset: encyclopedia_edu
+    group: world_knowledge_multilingual_pt
+    generator_family: web_pt
+    tier: 0
+    license_status: cleared
+  - id: fineweb_edu
+    hf_repo: HuggingFaceFW/fineweb-edu
+    group: world_knowledge_multilingual_pt
+    generator_family: web_pt
+    tier: 0
+    license_status: cleared
+  - id: fineweb_2_hq
+    hf_repo: HuggingFaceFW/fineweb-2
+    subset: FineWeb2-HQ
+    group: world_knowledge_multilingual_pt
+    generator_family: web_pt
+    tier: 0
+    license_status: cleared
+    notes: "EU 15 + Americas es/pt/fr/en"

@@ -1,0 +1,253 @@
+# Benchboard Fast Gate suite — checkpoint selection within controlled budget
+version: 1
+suite_name: fast_gate
+language_pack: fast_8_pack
+request_budget_cap: 16000
+token_budget_cap: 120000000
+
+# Official Qwen3.8-Flash-Next decoding baselines (consistent across all stages)
+decoding_modes:
+  think_on_xhigh:
+    enable_thinking: true
+    reasoning_effort: xhigh
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 20
+    min_p: 0.0
+    presence_penalty: 0.0
+    max_tokens_by_tier:
+      hard_stem: 32768
+      standard: 16384
+      short_fact: 8192
+
+  think_on_medium:
+    enable_thinking: true
+    reasoning_effort: medium
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 20
+    min_p: 0.0
+    presence_penalty: 0.0
+    max_tokens_by_tier:
+      hard_stem: 16384
+      standard: 16384
+      short_fact: 4096
+
+  think_off:
+    enable_thinking: false
+    temperature: 0.7
+    top_p: 0.80
+    top_k: 20
+    min_p: 0.0
+    presence_penalty: 1.5
+    max_tokens_by_tier:
+      open_multimodal_if: 4096
+      mcq_short_fact: 2048
+
+# Benchmarks included in Fast Gate
+benchmarks:
+  # Pillar 1: STEM Reasoning
+  gpqa_diamond:
+    pillar: stem_reasoning
+    max_samples: null
+    avg_k: {think_on: 4, think_off: 1}
+    max_tokens_tier: hard_stem
+    vision_tier: none
+
+  aime25:
+    pillar: stem_reasoning
+    max_samples: null
+    avg_k: {think_on: 8, think_off: 4}
+    max_tokens_tier: hard_stem
+    vision_tier: none
+
+  aime26:
+    pillar: stem_reasoning
+    max_samples: null
+    avg_k: {think_on: 8, think_off: 4}
+    max_tokens_tier: hard_stem
+    vision_tier: none
+
+  super_gpqa:
+    pillar: stem_reasoning
+    max_samples: 1000
+    stratified: true
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: none
+
+  mmmu_pro:
+    pillar: stem_reasoning
+    variant: standard
+    max_samples: null
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: standard
+
+  math_vision:
+    pillar: stem_reasoning
+    variant: mini
+    max_samples: 304
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: hard_stem
+    vision_tier: standard
+
+  visulogic:
+    pillar: stem_reasoning
+    max_samples: null
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: standard
+
+  charxiv_rq:
+    pillar: stem_reasoning
+    max_samples: 300
+    stratified: true
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: high_res
+
+  # Pillar 2: Multimodal Vision
+  mmstar:
+    pillar: multimodal_vision
+    max_samples: null
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: standard
+
+  hallusion_bench:
+    pillar: multimodal_vision
+    max_samples: null
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: standard
+
+  hrbench:
+    pillar: multimodal_vision
+    variant: 4k
+    max_samples: null
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: high_res
+
+  blink:
+    pillar: multimodal_vision
+    max_samples: null
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: standard
+
+  ocrbench_v2:
+    pillar: multimodal_vision
+    max_samples: 1000
+    stratified: true
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: high_res
+
+  # Pillar 3: World Knowledge & Objective Humanities
+  chinese_simpleqa:
+    pillar: world_knowledge
+    max_samples: 1000
+    stratified: true
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: short_fact
+    vision_tier: none
+
+  simple_qa:
+    pillar: world_knowledge
+    max_samples: 500
+    stratified: true
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: short_fact
+    vision_tier: none
+
+  chinese_simple_vqa:
+    pillar: world_knowledge
+    max_samples: 800
+    stratified: true
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: short_fact
+    vision_tier: standard
+
+  cmmlu:
+    pillar: world_knowledge
+    filtered_subset: true
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: none
+
+  ceval:
+    pillar: world_knowledge
+    filtered_subset: true
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: none
+
+  ccbench:
+    pillar: world_knowledge
+    max_samples: null
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: standard
+
+  # Pillar 4: Multilingual
+  polymath:
+    pillar: multilingual
+    difficulties: [high, top]
+    stratified: true
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: hard_stem
+    vision_tier: none
+
+  global_mmlu:
+    pillar: multilingual
+    per_language_cap: 150
+    stratified: true
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: none
+
+  kaleidoscope:
+    pillar: multilingual
+    max_samples: 500
+    stratified: true
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: standard
+
+  mtvqa:
+    pillar: multilingual
+    max_samples: null
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: high_res
+
+  # Pillar 5: Instruction Following
+  ifbench:
+    pillar: instruction_following
+    max_samples: null
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: none
+
+  ifeval:
+    pillar: instruction_following
+    max_samples: null
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: none
+
+  multi_if:
+    pillar: instruction_following
+    languages: [en, zh, es, fr, de]
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: none
+
+  mm_ifeval:
+    pillar: instruction_following
+    max_samples: null
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard
+    vision_tier: standard

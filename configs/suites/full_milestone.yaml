@@ -1,0 +1,59 @@
+# Benchboard Full Milestone suite — splits Fast-Overlap vs Holdout-Only views
+version: 1
+suite_name: full_milestone
+language_pack: full_pack
+
+# Holdout roles:
+# - fast_overlap: identical items evaluated in fast_gate
+# - complement_holdout: Full \ Fast_Subset used for unbiased milestone gating
+# - full_only: never run in fast_gate, always part of Holdout-Only view
+benchmarks:
+  # Pillar 1: STEM Reasoning
+  gpqa_diamond: {pillar: stem_reasoning, holdout_role: fast_overlap, avg_k: {think_on: 4, think_off: 1}, max_tokens_tier: hard_stem}
+  aime25: {pillar: stem_reasoning, holdout_role: fast_overlap, avg_k: {think_on: 8, think_off: 4}, max_tokens_tier: hard_stem}
+  aime26: {pillar: stem_reasoning, holdout_role: fast_overlap, avg_k: {think_on: 8, think_off: 4}, max_tokens_tier: hard_stem}
+  super_gpqa: {pillar: stem_reasoning, holdout_role: complement_holdout, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  hle: {pillar: stem_reasoning, holdout_role: full_only, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: hard_stem}
+  mmmu_pro: {pillar: stem_reasoning, holdout_role: complement_holdout, variants: [standard, vision_only], avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  math_vision: {pillar: stem_reasoning, holdout_role: complement_holdout, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: hard_stem}
+  visulogic: {pillar: stem_reasoning, holdout_role: fast_overlap, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  charxiv_rq: {pillar: stem_reasoning, holdout_role: complement_holdout, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard, vision_tier: high_res}
+
+  # Pillar 2: Multimodal Vision
+  mmstar: {pillar: multimodal_vision, holdout_role: fast_overlap, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  hallusion_bench: {pillar: multimodal_vision, holdout_role: fast_overlap, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  zero_bench: {pillar: multimodal_vision, holdout_role: full_only, avg_k: {think_on: 4, think_off: 1}, max_tokens_tier: hard_stem, vision_tier: high_res}
+  hrbench: {pillar: multimodal_vision, holdout_role: complement_holdout, variants: [4k, 8k], avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard, vision_tier: high_res}
+  blink: {pillar: multimodal_vision, holdout_role: fast_overlap, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  muir_bench: {pillar: multimodal_vision, holdout_role: full_only, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  ocrbench_v2: {pillar: multimodal_vision, holdout_role: complement_holdout, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard, vision_tier: high_res}
+
+  # Pillar 3: World Knowledge & Objective Humanities
+  chinese_simpleqa: {pillar: world_knowledge, holdout_role: complement_holdout, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: short_fact}
+  simple_qa: {pillar: world_knowledge, holdout_role: complement_holdout, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: short_fact}
+  chinese_simple_vqa: {pillar: world_knowledge, holdout_role: complement_holdout, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: short_fact}
+  simple_vqa: {pillar: world_knowledge, holdout_role: full_only, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: short_fact}
+  cmmlu: {pillar: world_knowledge, holdout_role: fast_overlap, filtered_subset: true, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  ceval: {pillar: world_knowledge, holdout_role: fast_overlap, filtered_subset: true, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  ccbench: {pillar: world_knowledge, holdout_role: fast_overlap, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  mmlu_pro: {pillar: world_knowledge, holdout_role: full_only, filtered_subset: true, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+
+  # Pillar 4: Multilingual
+  polymath: {pillar: multilingual, holdout_role: complement_holdout, difficulties: [medium, high, top], avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: hard_stem}
+  global_mmlu: {pillar: multilingual, holdout_role: complement_holdout, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  mmlu_prox: {pillar: multilingual, holdout_role: full_only, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  include_44: {pillar: multilingual, holdout_role: full_only, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  kaleidoscope: {pillar: multilingual, holdout_role: complement_holdout, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  mtvqa: {pillar: multilingual, holdout_role: fast_overlap, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard, vision_tier: high_res}
+
+  # Pillar 5: Instruction Following
+  ifbench: {pillar: instruction_following, holdout_role: fast_overlap, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  ifeval: {pillar: instruction_following, holdout_role: fast_overlap, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  multi_if: {pillar: instruction_following, holdout_role: complement_holdout, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  mm_ifeval: {pillar: instruction_following, holdout_role: fast_overlap, avg_k: {think_on: 1, think_off: 1}, max_tokens_tier: standard}
+  json_schema_bench:
+    pillar: instruction_following
+    holdout_role: full_only
+    disable_constrained_decoding: true
+    avg_k: {think_on: 1, think_off: 1}
+    max_tokens_tier: standard

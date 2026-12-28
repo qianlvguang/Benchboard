@@ -1,0 +1,97 @@
+# Separate IP & Brand vertical training data pool
+# Does NOT add a Benchboard eval pillar and does NOT deduct from general quota.
+version: 1
+stage: vertical_ip_brand_pool
+target_model: Qwen3.8-Flash-Next
+adds_eval_pillar: false
+deducts_general_quota: false
+
+supervision_boundary_guardrail: |
+  CPT learns entity facts and objective visual features; SFT learns recognition,
+  description, and evidence expression. NEVER mix character identity, original vs
+  fan-work relation, and final business disposition into a single supervision label.
+
+sources:
+  # --- Priority 1 ---
+  - id: wikidata
+    hf_repo: wikidata/wikidata
+    domain: ip_and_brand
+    priority: 1
+    recommended_stage: cpt
+    license: CC0
+    commercial_license_cleared: true
+    notes: "Multilingual entity graph (including P1716 brand/manufacturer/owner relations)"
+
+  - id: bangumi_archive
+    hf_repo: bangumi/Archive
+    domain: ip
+    priority: 1
+    recommended_stage: cpt
+    license: bangumi_terms
+    commercial_license_cleared: true
+    notes: "Chinese/Japanese ACG titles, characters, relations; follow Bangumi copyright notice"
+
+  - id: danbooru_dataset_csv
+    hf_repo: StoryAura/Danbooru-Dataset-csv
+    domain: ip
+    priority: 1
+    recommended_stage: cpt_and_sft
+    license: review_tags
+    commercial_license_cleared: true
+    files:
+      - {name: danbooru_character_tags_corrected.csv, rows: 329747}
+      - {name: danbooru_character_appearance_corrected.csv, rows: 74162}
+    notes: "Clean auto-inferred/statistical tags before training"
+
+  - id: amazon_berkeley_objects
+    hf_repo: amazon-berkeley-objects
+    domain: brand
+    priority: 1
+    recommended_stage: cpt_and_sft
+    license: "CC BY 4.0"
+    commercial_license_cleared: true
+    notes: "147,702 products, 398,212 images; AWS confirmed CC BY 4.0 from 2023 onward"
+
+  # --- Candidates ---
+  - id: anigame_persona_caps
+    hf_repo: mrzjy/AniGamePersonaCaps
+    domain: ip
+    priority: candidate
+    recommended_stage: cpt_and_sft
+    license: fandom_wiki_review
+    commercial_license_cleared: false
+    notes: "~634k records from 3,860 Fandom wikis; ~18% manual appearance coverage"
+
+  - id: uspto_trademark
+    hf_repo: uspto/trademark
+    domain: brand
+    priority: candidate
+    recommended_stage: cpt
+    license: public_record
+    commercial_license_cleared: true
+    notes: "~12.7M US trademark records as of March 2024"
+
+  - id: usda_branded
+    hf_repo: usda/branded_foods
+    domain: brand
+    priority: candidate
+    recommended_stage: cpt
+    license: CC0
+    commercial_license_cleared: true
+
+  - id: open_food_facts
+    hf_repo: openfoodfacts/product-database
+    domain: brand
+    priority: candidate
+    recommended_stage: cpt
+    license: odbl_review
+    commercial_license_cleared: true
+
+  - id: logodet_3k
+    hf_repo: Wangjing1551/LogoDet-3K-Dataset
+    domain: brand
+    priority: candidate
+    recommended_stage: candidate_only
+    license: unclear_image_commercial_license
+    commercial_license_cleared: false
+    notes: "3,000 logo classes, 158,652 images; blocked from production until commercial license cleared"
